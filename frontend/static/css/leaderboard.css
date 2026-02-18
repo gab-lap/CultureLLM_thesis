@@ -1,0 +1,120 @@
+#leaderboard-app-container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #37374F;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+#leaderboard-app-container .container {
+    background-color: #272735;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+}
+
+#leaderboard-app-container .message {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+
+#leaderboard-app-container .leaderboard-container {
+    margin-bottom: 30px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px 0;
+}
+
+#leaderboard-app-container h2 {
+    font-size: 1.8em;
+    color: #eee;   
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+#leaderboard-app-container .leaderboard-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#leaderboard-app-container .leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #272735;
+    padding: 15px 25px;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.3s ease;
+}
+
+#leaderboard-app-container .leaderboard-item:last-child {
+    border-bottom: none;
+}
+
+#leaderboard-app-container .leaderboard-item:hover {
+    background-color: #3a3a50;
+}
+
+#leaderboard-app-container .rank {
+    font-weight: bold;
+    color: #007bff;
+    font-size: 1.2em;
+    width: 15%;
+    text-align: left;
+}
+
+#leaderboard-app-container .name {
+    flex-grow: 1;
+    text-align: left;
+    font-size: 1.1em;
+    color: #eee;
+    padding-left: 15px;
+}
+
+#leaderboard-app-container .score {
+    font-weight: bold;
+    color: #28a745;
+    font-size: 1.1em;
+    width: 25%;
+    text-align: right;
+}
+
+
+#leaderboard-app-container .leaderboard-item:nth-child(1) .rank { color: #FFD700;}
+#leaderboard-app-container .leaderboard-item:nth-child(2) .rank { color: #C0C0C0;}
+#leaderboard-app-container .leaderboard-item:nth-child(3) .rank { color: #CD7F32;}
+
+
+#leaderboard-app-container .update-button {
+    background-color: #737297;
+    color: #eceeec;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    outline: none;
+}
+
+#leaderboard-app-container .update-button:hover {
+    background-color: #737297;
+    transform: translateY(-2px);
+}
+
+#leaderboard-app-container .update-button:active {
+    background-color: #616080;
+    transform: translateY(0);
+}

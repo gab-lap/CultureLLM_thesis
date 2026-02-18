@@ -1,0 +1,418 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-image: url('/static/img/profile_background.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    background-color: #21223a;
+}
+
+
+.navbar {
+    width: 100vw;
+    background: #1a1a1a;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 36px;
+    box-sizing: border-box;
+}
+
+.nav-left {
+    display: flex;
+    gap: 12px;
+}
+
+.tab-button,
+.tab-button:visited,
+.tab-button:active,
+.tab-button:hover {
+    font-weight: 600;
+    padding: 8px 16px;
+    background: none;
+    color: #ececec;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.tab-button:hover,
+.tab-button.active {
+    background: #484863;
+    color: #ececec;
+}
+
+.profile-btn {
+    padding: 8px 18px;
+    background: none;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s;
+    border: none;         
+    cursor: pointer;     
+    font-size: 16px;     
+    display: inline-block;
+}
+
+.profile-btn:hover {
+    background: #484863;
+}
+
+
+.profile-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 28px 0 26px 0;
+    color: #ececec;
+}
+
+.profile-card {
+    max-width: 550px;
+    min-height: 120px;
+    margin: 0 auto 22px auto;
+    background: #37374F;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px #0001;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 26px 24px;
+}
+
+.profile-pic {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ececec;
+}
+
+.profile-main-info {
+    flex: 1;
+}
+
+.username {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #ececec
+}
+
+.invite-bar {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 7px;
+}
+
+.invite-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 5px;
+}
+
+.invite-label {
+    background: #737392;
+    color: #363644;
+    font-size: 1rem;
+    padding: 7px 14px;
+    border-radius: 7px 0 0 7px;
+    font-weight: 500;
+}
+
+.invite-code {
+   
+    min-width: 200px;
+    background: #a4a4c4;
+    color: #66667a;
+    font-size: 1rem;
+    padding: 7px 14px;
+    border-radius: 0 7px 7px 0;
+    font-weight: 500;
+    border-left: 1px solid #ddd;
+    letter-spacing: 1px;
+    margin-right: 0;
+}
+
+.copy-btn {
+    background: #7f7f9e;
+    color: #15151f;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 14px;
+    font-size: 1rem;
+    margin-left: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.copy-btn:active {
+    background: #bdbdbd !important;
+}
+
+.invite-info {
+    color: #bdbdd6;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.card-section-title {
+    max-width: 500px;
+    margin: 38px auto 6px auto;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #c2c3d3;
+    letter-spacing: 1px;
+    text-align: left;
+}
+
+
+.stats-card,
+.security-card {
+    max-width: 500px;
+    margin: 0 auto 18px auto;
+    background: #37374F;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px #0001;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.stat-item {
+    font-size: 1rem;
+    color: #ececec;
+}
+
+
+.security-card {
+    gap: 16px;
+    max-width: 500px;
+    margin: 24px auto 0 auto;
+    text-align: left;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.dashboard-btn {
+    padding: 8px 18px;
+    background: #007bff;
+    color: #ececec;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.dashboard-btn:hover {
+    background: #0056b3;
+}
+
+.logout-form {
+    max-width: 500px;
+    margin: 24px auto 0 auto;
+    text-align: center;
+}
+
+.logout-form-inside {
+    margin: 0;
+    text-align: left;
+}
+
+.logout-btn {
+    padding: 9px 22px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 0;
+    transition: background 0.2s;
+}
+
+.logout-btn:hover {
+    background: #b52a36;
+}
+
+.resetpass-btn {
+    display: inline-block;
+    padding: 8px 18px;
+    background: #484863;
+    color: #ececec;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background 0.18s;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 2px;
+    width: auto !important;
+    max-width: max-content !important;
+    min-width: 0 !important;
+}
+
+.resetpass-btn:hover {
+    background: #31314a;
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .profile-card, .stats-card { flex-direction: column; align-items: center; padding: 12px 4px; }
+    .profile-pic { width: 60px; height: 60px; }
+}
+
+/* Layout a due colonne centrato */
+.profile-container{
+    max-width: 1600px;
+    width: 100%;
+    margin: 20px auto;
+    /* nudge a destra: più spazio a sinistra, poco a destra */
+    justify-content: flex-end;
+    padding-left: clamp(16px, 18vw, 240px);
+    padding-right: 16px;
+
+    display: flex !important;
+    justify-content: center;   /* mantiene il gruppo centrato nell’area interna */
+    gap: 24px;
+    align-items: flex-start;
+    box-sizing: border-box;
+}
+
+.profile-main {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.profile-sidebar{
+    flex: 0 0 300px;   /* prima 340px: ora è meno wide */
+    min-width: 260px;
+    margin-top: 55px;  /* spostata più in basso */
+}
+/* Titolo sezione nella sidebar: allineamento e margine coerenti */
+.sidebar-title {
+    max-width: 100%;
+    margin: 6px 0 10px 0; /* più compatto in sidebar */
+    text-align: left;
+}
+
+/* Card degli achievements: stesso look di stats/security */
+.achievements-card {
+    background: #37374F;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px #0001;
+    padding: 16px 18px;
+    max-height: 65vh;   /* altezza massima relativa alla viewport */
+    height: 600px;      /* oppure un’altezza fissa */
+    overflow-y: auto;   /* abilita lo scroll verticale */
+    
+    /* --- Nascondi scrollbar --- */
+    scrollbar-width: none;     /* Firefox */
+    -ms-overflow-style: none;  /* IE/Edge */
+}
+.achievements-card::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+/* Lista achievements */
+.achievements-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.achievement-item {
+    color: #ececec;
+    font-size: 0.98rem;
+    padding: 10px 0;
+    border-bottom: 1px solid #4a4a66;
+}
+
+.achievement-item:last-child {
+    border-bottom: none;
+}
+
+/* Stato "vuoto" */
+.achievements-empty {
+    color: #bdbdd6;
+    font-size: 0.95rem;
+    padding: 4px 0;
+}
+
+@media (max-width: 760px) {   /* prima era 980px */
+    .profile-container { display: block !important; }
+    .profile-sidebar { margin-top: 24px; width: 100%; flex: none; }
+    .sidebar-title { margin-left: auto; margin-right: auto; max-width: 500px; }
+    .achievements-card { max-width: 500px; margin: 0 auto; }
+  }
+  
+  /* Griglia: 2 per riga */
+.achievements-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 18px; /* riga, colonna */
+  }
+  
+  /* Slot cerchio + etichetta */
+  .ach-item{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  /* Cerchio nero di default */
+  .ach-circle{
+    width: 96px;          /* diametro cerchio -> cambia qui la dimensione */
+    height: 96px;
+    border-radius: 50%;
+    background: #0b0b14;  /* nero */
+    border: 2px solid #4a4a66;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;     /* ritaglia dentro il cerchio */
+  }
+  
+  /* immagine della medaglia, centrata e contenuta */
+  .ach-circle img{
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    display: block;
+  }
+  
+  /* Stato sbloccato (contorno/alone) */
+  .ach-circle.achieved{
+    border-color: #a4a4c4;
+    box-shadow: 0 0 0 2px #73739233, 0 2px 8px rgba(0,0,0,.25);
+  }
+  
+  /* etichetta sotto */
+  .ach-label{
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #c2c3d3;
+    line-height: 1.2;
+  }
+  
