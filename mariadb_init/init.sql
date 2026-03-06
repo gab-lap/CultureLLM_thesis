@@ -66,6 +66,8 @@ CREATE TABLE IF NOT EXISTS reached(
 
 );
 
+ALTER TABLE answers ADD COLUMN reports INT DEFAULT 0;
+ALTER TABLE answers ADD COLUMN guessed_as_human INT DEFAULT 0;
 
 INSERT INTO themes (theme) VALUES
 ("Arte italiana"),

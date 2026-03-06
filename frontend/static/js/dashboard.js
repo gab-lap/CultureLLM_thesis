@@ -375,26 +375,25 @@ function sendBest(questionId, answerId, id_order_json) {
                 `);
             }
             else {
-                if (answer[2]!=-1){
-                    answerBlocks.push(`
+                const popupMsg = answer[2] != -1 ? "+10 punti, era la risposta di un utente!" : "Purtroppo era una risposta data da IA";
+                
+                // Mostra il blocco risposta e l'alert di segnalazione per tutte le risposte
+                answerBlocks.push(`
+                    <div class="answer-wrapper" style="margin-bottom: 15px;">
                         <form action="/get_tab_content/ask" method="GET">
-                            <button type= "submit" class="answer-cell" onclick="sendHuman(${answer[2]}, ${d.question[0]}); showCustomPopup('+10 punti, era la risposta di un utente!')">
+                            <button type="submit" class="answer-cell" onclick="sendHuman(${answer[2]}, ${d.question[0]}); showCustomPopup('${popupMsg}')">
                                 <div class="answer-title">Risposta ${i+1}</div>
                                 <div class="answer-text">${answer[1]}</div>
                             </button>
                         </form>
-                    `);
-                }
-                else {
-                    answerBlocks.push(`
-                        <form action="/get_tab_content/ask" method="GET">
-                            <button type= "submit" class="answer-cell" onclick="sendHuman(${answer[2]}, ${d.question[0]}); showCustomPopup('Purtroppo era una risposta data da IA')">
-                                <div class="answer-title">Risposta ${i+1}</div>
-                                <div class="answer-text">${answer[1]}</div>
-                            </button>
-                        </form>
-                    `);
-                }
+                        <div style="text-align: right; padding-right: 10px;">
+                            <span onclick="event.stopPropagation(); reportAIError(${answer[0]})" 
+                                    style="cursor:pointer; color: #e74c3c; font-size: 12px; text-decoration: underline; font-weight: bold;">
+                                ⚠️ Segnala allucinazione/errore culturale
+                            </span>
+                        </div>
+                    </div>
+                `);
             }
         }
         document.getElementById('chat-view').innerHTML = `
@@ -410,7 +409,6 @@ function sendBest(questionId, answerId, id_order_json) {
     })
     .catch(err => console.error(err));
 }
-
 
 // Dopo la scelta della risposta "umana", mostra solo il messaggio di conferma
 function sendHuman(humanId, questionId) {
@@ -527,3 +525,21 @@ window.addEventListener('pagehide', function(event){
     }
     }
 });
+
+
+function reportAIError(answerId) {
+    if(confirm("Vuoi segnalare questa risposta come un errore dell'IA per il benchmark della tesi?")) {
+        const formData = new URLSearchParams();
+        formData.append('answerid', answerId);
+
+        fetch('/report_error', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: formData
+        })
+        .then(res => {
+            if(res.ok) showCustomPopup("Segnalazione salvata. Grazie!");
+        })
+        .catch(err => console.error("Errore benchmark:", err));
+    }
+}

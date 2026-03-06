@@ -14,7 +14,8 @@ from requests import get, post
 from requests.exceptions import RequestException
 from threading import Thread
 from ai_management.ai_wrapper import check_theme_coherence, EvaluateRequest
-
+from utils.hashing import hash_password, verify_password
+from fastapi.middleware.cors import CORSMiddleware
 
 # Configurazione parametri JWT
 ACCESS_TOKEN_EXPIRE_MINUTES = int(getenv("ACCESS_TOKEN_EXPIRE_MINUTES", 30))
@@ -46,6 +47,21 @@ get_db_connection = db_manager.get_db_connection
 app = FastAPI()
 
 
+# Configurazione CORS
+origins = [
+    "http://localhost:8001",
+    "http://127.0.0.1:8001",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
 @app.get("/health")
 def health() -> dict:
     """Verifica lo stato di salute dell'applicazione."""
@@ -68,15 +84,19 @@ async def login(dati: RequestLogin, response: Response, db_conn: Connection = De
 
     # Verifica se le credenziali sono corrette (No ad accesso con id -1 che appartiene all'IA, ecc...)
     try:
-        utente_raw = execute_query_ask(db_conn, f"select id, username from users where username=%s and password=%s;", [dati.username, dati.password])
+        utente_raw = execute_query_ask(db_conn, f"select id, username, password from users where username=%s;", [dati.username])
     except Error as e:
         raise HTTPException(status_code=500, detail="Errore del server durante il login.")
     
     if not utente_raw or not utente_raw[1:] or utente_raw[1][0]==-1:
         raise HTTPException(status_code=401, detail="Nome utente o password errati.")
-
+    
     user_id = utente_raw[1][0]
     username = utente_raw[1][1]
+    db_password_hash = utente_raw[1][2]
+    
+    if not verify_password(dati.password, db_password_hash):
+        raise HTTPException(status_code=401, detail="Nome utente o password errati.")
 
     # Crea il token JWT con l'ID utente ed imposta il cookie nella risposta
     access_token = create_access_token(data={"sub": str(user_id)})
@@ -145,12 +165,14 @@ def register(dati: RequestRegister, db_conn: Connection = Depends(get_db_connect
         if ret and len(ret)>1:
             score = 50
 
-        # Inserimento del nuovo utente nel db con eventuale score aggiuntivo
+        # Hashing della password
+        hashed_password = hash_password(dati.password)
+
+        # Inserimento del nuovo utente nel db con la password hashata
         execute_query_modify(db_conn, 'START TRANSACTION')
-        execute_query_modify(db_conn, f'insert into users (username,password,score,friend_code) values (%s, %s, %s, %s);', [dati.username, dati.password, score, code])
+        execute_query_modify(db_conn, f'insert into users (username,password,score,friend_code) values (%s, %s, %s, %s);', [dati.username, hashed_password, score, code])
         execute_query_modify(db_conn, 'COMMIT')
     except Error as e:
-        # Effettua il rollback in caso di errore e lo logga per debug
         execute_query_modify(db_conn, 'ROLLBACK')
         print(f"Errore DB durante la registrazione: {e}")
         raise HTTPException(status_code=500, detail=f"Errore durante la registrazione dell'utente.")
@@ -380,6 +402,13 @@ async def human(data: RequestHuman, user_id: int = Depends(get_current_user_id),
     :return: Oggetto ResponseHuman con messaggio di successo.
     :raises HTTPException: Se si verifica un errore nel DB.
     """
+
+    # Autore della risposta scelto dall'utente come umano
+    res = execute_query_ask(db_conn, "SELECT author, id FROM answers WHERE id=%s", [data.human])
+    if res and res[1][0] == -1:
+        # Incremento di guessed_as_human in quanto l'utente ha pensato che l'IA fosse un umano
+        execute_query_modify(db_conn, "UPDATE answers SET guessed_as_human = guessed_as_human + 1 WHERE id=%s", [data.human])
+
     # Se la risposta è stata indicata come umana aggiunge 10 punti all'utente
     if data.human > 0:
         try:
@@ -512,10 +541,12 @@ async def passreset(password: RequestPassreset, user_id: int = Depends(get_curre
     :return: Oggetto ResponsePassreset con messaggio di successo.
     :raises HTTPException: Se si verifica un errore nel DB.
     """
+    # Effettua hashing della nuova password
+    hashed_password = hash_password(password.newpass)
     # Aggiorna la password dell'utente corrente
     try:
         execute_query_modify(db_conn, 'START TRANSACTION')
-        execute_query_modify(db_conn, f'UPDATE users SET password=%s WHERE id=%s;', [password.newpass, user_id])
+        execute_query_modify(db_conn, f'UPDATE users SET password=%s WHERE id=%s;', [hashed_password, user_id])
         execute_query_modify(db_conn, 'COMMIT')
     # Effettua il rollback in caso di errrore
     except Error as e:
@@ -575,6 +606,17 @@ async def check_new_answers(user_id: int = Depends(get_current_user_id), db_conn
     question_ids = [q[0] for q in questions]
 
     return ResponseCheckNewAnswers(new_answers = question_ids)
+
+
+@app.post("/report_error")
+async def report_error(answer_id: int, db_conn: Connection = Depends(get_db_connection)) -> dict[str, str]:
+    """
+    Permette all'utente di fare un report e segnalare la domanda come "allucinazione o errata"
+    """
+    # Registra l'errore solo nel caso in cui l'autore di essa sia effettivamente l'IA
+    execute_query_modify(db_conn, "UPDATE answers SET reports = reports + 1 WHERE id = %s AND author = -1", [answer_id])
+
+    return {"status": "success", "message": "Segnalazione registrata"}
 
 
 @app.on_event("startup")

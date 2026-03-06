@@ -452,3 +452,15 @@ async def frontend_check_new_answers(request: Request):
         method="get",
         endpoint="/check_new_answers"
     )
+
+@app.post("/report_error")
+async def frontend_report_error(request: Request, answerid: int = Form(...)):
+    """
+    Permette all'utente di fare un report e segnalare la domanda come "allucinazione o errata"
+    """
+    return await make_backend_request(
+        request, 
+        method="post", 
+        endpoint=f"/report_error?answer_id={answerid}", 
+        data={}
+    )
