@@ -1,5 +1,8 @@
 #CultureLLM
 
+(Per commit precedenti fare riferimento alla seguente repository: https://github.com/Facoach/CultureLLM_PS.git  -  Il progetto di tesi, iniziato con
+un collega universitario, è stato poi proseguito in maniera autonoma da entrambi per garantire unicità alle proprie tesi)
+
 Questo progetto mira a produrre un'applicazione in cui gli utenti possano porre domande o rispondervi, 
 e poi confrontare le proprie risposte con una IA, sia per la qualità delle risposte, sia nella capacità di individuare 
 quali risposte sono date da altri utenti e quali dalla IA.
